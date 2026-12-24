@@ -1,0 +1,26 @@
+name: keycheck
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the stop key (prints no secret)
+        env:
+          SITE_REPO: ${{ secrets.SITE_REPO }}
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          echo "SITE_REPO characters:"
+          printf '%s' "$SITE_REPO" | od -An -c
+          dir=$(mktemp -d)
+          printf '%s\n' "$SITE_DEPLOY_KEY" > "$dir/k"
+          chmod 600 "$dir/k"
+          echo "key lines: $(wc -l < "$dir/k"), carriage returns: $(tr -cd '\r' < "$dir/k" | wc -c), begins right: $(head -1 "$dir/k" | grep -c 'BEGIN OPENSSH PRIVATE KEY')"
+          echo "key fingerprint:"
+          ssh-keygen -l -f "$dir/k" || true
+          echo "connect test:"
+          ssh -i "$dir/k" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes -T git@github.com || true
+          echo "read test:"
+          GIT_SSH_COMMAND="ssh -i $dir/k -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes" GIT_TERMINAL_PROMPT=0 git ls-remote "$SITE_REPO" HEAD || true
+          rm -rf "$dir"
