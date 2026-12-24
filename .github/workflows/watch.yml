@@ -1,0 +1,58 @@
+# Checks the school's website every five minutes. A failed run means the website differs from what the school
+# put there, or could not be checked (or the test alert was asked for): GitHub e-mails the person who set this up.
+# When something was changed, watch.py first puts the school's signed stop folder on the website (D-088).
+# Every run publishes its result on the «status» branch, for the safety door in docs/.
+name: school-site-watch
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Test the alert e-mail (this run fails on purpose)"
+        type: boolean
+        default: false
+permissions:
+  contents: write   # the «status» branch read by the safety door
+  actions: write    # keeps the five-minute schedule switched on
+concurrency:
+  group: school-site-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check --quiet "cryptography>=42"
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_alert }}
+        run: python watch.py --test-alert
+      - if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_alert) }}
+        env:
+          SITE_REPO: ${{ secrets.SITE_REPO }}
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: python watch.py
+      - name: Publish the result for the safety door
+        if: ${{ always() && hashFiles('state.json') != '' }}
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          dir="$RUNNER_TEMP/state"
+          rm -rf "$dir" && mkdir -p "$dir" && cp state.json "$dir/" && cd "$dir"
+          git init -q -b status
+          git add state.json
+          git -c user.name=school-site-watch -c user.email=watch@invalid commit -q -m "state"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" status
+      - name: Keep the schedule on
+        if: ${{ always() }}
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: >-
+          curl -fsS -X PUT -H "Authorization: Bearer ${TOKEN}" -H "Accept: application/vnd.github+json"
+          "https://api.github.com/repos/${REPO}/actions/workflows/watch.yml/enable" || true

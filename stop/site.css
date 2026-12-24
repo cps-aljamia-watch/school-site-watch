@@ -1,0 +1,197 @@
+/* The school's website (D-080): one small style sheet, no web fonts (phones have Arabic fonts), no outside files.
+   The look (D-090): the logo's blue and red, white cards on a light page, one row of sections, a dark footer. */
+:root { --ink: #1b2433; --muted: #5a6475; --brand: #233a8b; --brand-dark: #16245c; --brand-soft: #eaeef9;
+        --accent: #d62b2b; --ok: #136f3a; --warn: #8a5a00; --bad: #a32020; --line: #dde2ec; --bg: #f5f7fb;
+        --shadow: 0 1px 2px rgba(20, 30, 60, .05), 0 2px 10px rgba(20, 30, 60, .06); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font: 17px/1.7 "Segoe UI", Tahoma, system-ui, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid rgba(35, 58, 139, .45); outline-offset: 2px; }
+.ltr { direction: ltr; unicode-bidi: embed; }
+.muted { color: var(--muted); } .small { font-size: .85rem; }
+/* the header: the logo and the school's name, then the sections; on a phone the sections are one row to slide */
+.top { background: #fff; border-top: 4px solid var(--brand); box-shadow: 0 1px 0 var(--line); }
+.top .bar { max-width: 80rem; margin: 0 auto; padding: .55rem 1rem; display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: .35rem 1.25rem; }
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--brand-dark);
+         font-weight: 700; font-size: 1.08rem; }
+.brand img { height: 3rem; width: auto; }
+.top nav { display: flex; flex-wrap: wrap; gap: .2rem; }
+.top nav a { text-decoration: none; color: var(--ink); padding: .3rem .7rem; border-radius: 999px; font-size: .95rem;
+             white-space: nowrap; }
+.top nav a:hover { background: var(--brand-soft); color: var(--brand); }
+.top nav a[aria-current="page"] { background: var(--brand); color: #fff; font-weight: 700; }
+@media (max-width: 1099.98px) {
+  .top nav { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .15rem;
+             -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem);
+             mask-image: linear-gradient(to right, transparent, #000 2.5rem); } /* the row fades where it goes on */
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { background: var(--bg); }
+  .top nav a[aria-current="page"] { order: -1; } /* the page you are on comes first, never hidden down the row */
+}
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+.page-home main { max-width: 68rem; }
+h1 { font-size: 1.55rem; margin: 0 0 .6rem; color: var(--brand-dark); line-height: 1.5; }
+h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+main > h1:first-child::after { content: ""; display: block; width: 3.5rem; height: 4px; border-radius: 2px; margin-top: .45rem;
+  background: linear-gradient(to left, var(--brand) 65%, var(--accent) 65%); }
+.lead { color: var(--muted); margin: 0 0 1rem; }
+/* the home page: the school's photo with its name on it (or the school's colour when there is no photo) */
+.hero { position: relative; border-radius: 1rem; overflow: hidden; margin-bottom: 1.25rem; box-shadow: var(--shadow);
+        background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; }
+.hero .photo { display: block; width: 100%; height: clamp(13rem, 40vw, 21rem); object-fit: cover; }
+.hero-text { padding: 2rem 1.25rem; text-align: center; }
+.hero.has-photo .hero-text { position: absolute; inset: auto 0 0 0; padding: 3.5rem 1.25rem 1.1rem;
+  background: linear-gradient(to top, rgba(14, 22, 58, .92), rgba(14, 22, 58, .6) 55%, rgba(14, 22, 58, 0)); }
+.hero h1 { color: #fff; font-size: clamp(1.45rem, 5vw, 2.2rem); margin: 0; }
+.motto { color: #e3e8f7; font-size: 1.05rem; margin: .2rem 0 0; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: 1.1rem 1.15rem; margin-bottom: 1rem;
+        box-shadow: var(--shadow); }
+.center { text-align: center; }
+.pre { white-space: pre-line; margin: 0; }
+/* the sections as tiles: two on a row on a phone, as many as fit on a computer; the last row fills the width */
+.tiles { display: flex; flex-wrap: wrap; gap: .65rem; }
+.tile { flex: 1 1 calc(50% - .65rem); min-width: 0; display: flex; flex-direction: column; gap: .2rem; background: #fff;
+        border: 1px solid var(--line); border-radius: .9rem; padding: .95rem .9rem; text-decoration: none;
+        color: var(--ink); box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.tile:hover { transform: translateY(-2px); border-color: #b9c3e0;
+              box-shadow: 0 2px 4px rgba(20, 30, 60, .06), 0 8px 22px rgba(20, 30, 60, .1); }
+.tile .ic { width: 2.75rem; height: 2.75rem; border-radius: .8rem; background: var(--brand-soft); color: var(--brand);
+            display: grid; place-items: center; margin-bottom: .35rem; flex: none; }
+.tile .ic svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8;
+                stroke-linecap: round; stroke-linejoin: round; }
+.tile strong { color: var(--brand-dark); line-height: 1.45; }
+.tile .d { color: var(--muted); font-size: .86rem; line-height: 1.6; }
+@media (min-width: 720px) { .tiles { gap: .9rem; } .tile { flex-basis: 13.5rem; padding: 1.1rem 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+/* the school's words about itself: side by side on a computer */
+.about { margin-top: 1.5rem; display: grid; gap: .9rem; }
+.about .card { margin: 0; }
+.about .card h2 { color: var(--brand-dark); border-inline-start: 4px solid var(--accent); padding-inline-start: .6rem; }
+@media (min-width: 720px) { .about { grid-template-columns: 1fr 1fr; } }
+.scroll { overflow-x: auto; }
+table.list { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1rem; }
+.list th, .list td { border: 1px solid var(--line); padding: .4rem .55rem; text-align: start; vertical-align: top; }
+.list th { background: var(--brand-soft); color: var(--brand-dark); } .list .num { text-align: end; white-space: nowrap; }
+.list td.ltr, .list .ltr { white-space: nowrap; } /* a date such as 2026-08-25 never breaks in two (C37) */
+h1 .ltr, h2 .ltr, .tile .ltr { white-space: nowrap; } /* nor a year (2026-2027) or a phone number in two */
+table.narrow { width: auto; }
+.k-holiday td:first-child, .k-closure td:first-child { color: var(--bad); }
+.k-exams td:first-child { color: var(--warn); }
+.form { display: grid; gap: .35rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 .5rem; display: grid; gap: .35rem; }
+legend { font-weight: 700; margin-bottom: .3rem; }
+label { font-weight: 600; font-size: .95rem; }
+input, select, textarea { font: inherit; padding: .55rem .7rem; border: 1px solid #cfd6e3; border-radius: .55rem;
+                          background: #fff; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(35, 58, 139, .15); }
+input.code { letter-spacing: .08em; text-transform: uppercase; }
+button, .button { font: inherit; font-weight: 700; padding: .6rem 1.1rem; border: 0; border-radius: .6rem; min-height: 2.75rem;
+                  background: var(--brand); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+button.secondary { background: #e7ecf2; color: var(--ink); }
+button:hover:not(:disabled), .button:hover { filter: brightness(1.08); }
+button:disabled { opacity: .6; cursor: wait; }
+.error { color: var(--bad); font-weight: 600; margin: 0; }
+.result { background: #fff; border: 1px solid var(--line); border-inline-start: .4rem solid var(--muted);
+          box-shadow: var(--shadow); border-radius: .9rem; padding: 1rem; margin-bottom: 1rem; }
+.result.ok { border-inline-start-color: var(--ok); } .result.ok h2 { color: var(--ok); }
+.result.warn { border-inline-start-color: var(--warn); } .result.warn h2 { color: var(--warn); }
+.result.bad { border-inline-start-color: var(--bad); } .result.bad h2 { color: var(--bad); }
+.result dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; }
+.result dt { color: var(--muted); } .result dd { margin: 0; }
+.qr { max-width: 22rem; margin: 0 auto 1rem; } .qr svg { width: 100%; height: auto; display: block; }
+.note { color: var(--muted); font-size: .85rem; margin: .75rem 0 0; }
+/* the footer: the school's name, address and numbers, on the school's dark blue */
+.foot { background: var(--brand-dark); color: #dfe5f5; border-top: 3px solid var(--accent); padding: 1.6rem 1rem 1.2rem; }
+.foot .inner { max-width: 68rem; margin: 0 auto; text-align: center; display: grid; gap: .45rem; }
+.foot strong { color: #fff; } .foot a { color: #fff; }
+.foot .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.4rem; }
+.foot .small { color: #aeb8d8; }
+[hidden] { display: none !important; }
+@media print { .top nav, .foot .contact, button { display: none; } body { background: #fff; }
+  .foot { background: none; color: var(--ink); border-top: 1px solid var(--line); } .foot strong, .foot .small { color: var(--ink); }
+  .card, .tile, .hero, .result { box-shadow: none; } }
+/* family page (D-081) */
+.notice { background: #fff8e6; border: 1px solid #f0d48a; border-radius: .45rem; padding: .55rem .7rem; margin: .5rem 0; }
+.kid h3, #notes h3, #tx h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; }
+.msg { border-bottom: 1px solid var(--line); padding: .5rem 0; } .msg:last-child { border-bottom: 0; }
+.msg p { margin: .2rem 0 0; }
+.sealed { display: grid; gap: .5rem; margin-top: .75rem; }
+.sealed textarea { width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+.stopped { text-align: center; padding-top: 3rem; max-width: 38rem; }
+.stopped .sign { width: 4rem; height: 4rem; margin: 0 auto .75rem; border-radius: 50%; background: #fff3d6; color: var(--warn);
+  display: grid; place-items: center; } .stopped .sign svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; }
+#close { margin-top: .5rem; }
+
+/* D-081: the school's one WhatsApp number: plain to see and to compare digit by digit */
+.notice-strong { background: #fdecea; border: 2px solid #c0392b; color: #4a1410; }
+.notice-strong h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: #a5281b; }
+.notice-strong p { margin: .3rem 0; }
+.notice-strong .changed { font-weight: 700; }
+.notice-strong.banner { margin: .75rem auto 0; max-width: 54rem; width: calc(100% - 2rem); font-weight: 700; }
+.wa-number { display: inline-block; font-size: 1.45rem; font-weight: 700; letter-spacing: .04em; unicode-bidi: isolate;
+  color: #0b6b3a; text-decoration: none; border-bottom: 2px solid currentColor; }
+@media (min-width: 720px) { .swipe { display: none; } }
+/* On a phone a wide table becomes one small card per row, each value under its own name: nothing slides sideways. */
+@media (max-width: 640px) {
+  table.stack { background: none; border: 0; }
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { background: #fff; border: 1px solid var(--line); border-radius: .6rem; padding: .5rem .2rem;
+                   margin-bottom: .6rem; }
+  table.stack td { border: 0; padding: .1rem .75rem; text-align: start; }
+  table.stack td:first-child { font-weight: 700; padding-bottom: .25rem; }
+  table.stack td[data-label] { display: flex; justify-content: space-between; gap: 1rem; }
+  table.stack td[data-label]::before { content: attr(data-label); color: var(--muted); font-weight: 400; }
+  table.stack td.total { border-top: 1px solid var(--line); margin-top: .25rem; padding-top: .3rem; }
+}
+/* family page: one fold per child, so a family with several children sees all of them at a glance */
+details.kid > summary, details.grade > summary, details.route > summary { cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: .6rem; }
+details.kid > summary::-webkit-details-marker, details.grade > summary::-webkit-details-marker,
+details.route > summary::-webkit-details-marker { display: none; }
+details.kid > summary h2, details.grade > summary h3, details.route > summary h3 { margin: 0; flex: 1; }
+details.kid > summary::after, details.grade > summary::after, details.route > summary::after { content: "";
+  width: .55rem; height: .55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); margin-top: -.3rem; flex: none; }
+details.kid[open] > summary::after, details.grade[open] > summary::after, details.route[open] > summary::after {
+  transform: rotate(-135deg); margin-top: .3rem; }
+details.grade, details.route { border-top: 1px solid var(--line); padding: .55rem 0; }
+details.kid > summary .due { color: var(--bad); font-size: .85rem; font-weight: 700; }
+.sealed .summary { font-weight: 700; margin-bottom: .4rem; }
+
+/* D-088: the fixed warning on every page, the school's one account, points and steps */
+.always { max-width: 54rem; width: calc(100% - 2rem); margin: 0 auto 1.5rem; padding: .75rem 1rem; border: 1px solid #c9d3ec;
+  border-inline-start: .35rem solid var(--brand); border-radius: .7rem; background: #eef2fb; font-size: .9rem; }
+.page-home .always { max-width: 66rem; }
+.pay-account .big { font-size: 1.45rem; letter-spacing: .04em; }
+.pay-account .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; }
+.button.secondary { background: #e7ecf2; color: var(--ink); }
+.steps li, .points li { margin: .3rem 0; }
+ol.notice, ul.notice { padding-inline-start: 2rem; } /* the numbers inside the box, not on its edge */
+.facts .ltr { white-space: nowrap; } /* an account or a phone number never breaks in two */
+.reply-to { background: #f1f5fa; border-inline-start: .3rem solid var(--brand); padding: .35rem .6rem; margin: .3rem 0;
+  border-radius: .3rem; font-size: .9rem; }
+.msg .reply { margin-top: .2rem; padding: .3rem .8rem; font-size: .9rem; }
+.choice { display: grid; gap: .35rem; margin: .5rem 0 .9rem; }
+.choice label { display: flex; gap: .45rem; align-items: center; font-weight: 400; }
+/* D-088: the ways to reach the school */
+.ways { display: grid; gap: .6rem; }
+details.way > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
+details.way > summary::-webkit-details-marker { display: none; }
+details.way > summary h2 { margin: 0; flex: 1; font-size: 1.1rem; }
+details.way > summary .when { color: var(--muted); font-size: .85rem; }
+details.way.way-urgent { border-inline-start: .35rem solid var(--bad); }
+details.way.way-high { border-inline-start: .35rem solid var(--warn); }
+.links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.need { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin: .6rem 0; }
+.need button { background: #fff; color: var(--ink); border: 1px solid var(--line); text-align: start; font-weight: 700; }
+.need button[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.need button small { display: block; font-weight: 400; color: var(--muted); }
+.way-to { margin: .4rem 0 .8rem; }

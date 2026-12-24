@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>باب السلامة — صفحة العائلة</title>
+  <link rel="stylesheet" href="door.css">
+  <script src="door.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="school" id="school"></p>
+    <h1>باب السلامة</h1>
+    <p class="lead">هذه الصفحة على حساب منفصل عن موقع المدرسة. تفحص هل اجتاز موقع المدرسة آخر فحص لسلامته، ثم تفتح لك صفحة العائلة.</p>
+    <section id="state" class="state wait" aria-live="polite">
+      <h2 id="title">جارٍ الفحص…</h2>
+      <p id="text"></p>
+      <p id="when" class="small"></p>
+    </section>
+    <p id="go-wrap" hidden><a id="go" class="button" rel="noopener noreferrer">افتح صفحة العائلة</a></p>
+    <p id="again-wrap" hidden><button id="again" type="button">افحص مرة أخرى</button></p>
+    <section id="pay" class="card" hidden>
+      <h2>الطريقة الوحيدة للدفع عبر الإنترنت</h2>
+      <p>التحويل إلى حساب المدرسة في <strong id="bank"></strong>:</p>
+      <p class="big ltr" id="account"></p>
+      <p>باسم: <strong id="beneficiary"></strong>. يجب أن يظهر هذا الاسم في تطبيق البنك قبل أن تؤكد التحويل.</p>
+      <p>قبل الدفع اتصل أو راسل موظف الدفعات (24 ساعة): <a class="ltr" id="pay-wa" rel="noopener noreferrer"></a></p>
+      <p class="small">قارن هذه الأرقام بالمطبوع في ورقة العائلة. أي حساب أو رقم آخر ليس للمدرسة.</p>
+    </section>
+    <p class="note">المدرسة لا تطلب مالًا إلا بالتحويل إلى حسابها هذا، ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقتك.</p>
+  </main>
+</body>
+</html>
